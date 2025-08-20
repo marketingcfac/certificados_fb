@@ -1,6 +1,5 @@
 import React from 'react';
 import {FlaskConical} from 'lucide-react';
-import {SmartCategorizationTool} from './smart-categorization-tool';
 
 export function AppHeader() {
   return (
@@ -12,7 +11,6 @@ export function AppHeader() {
             CertiList
           </h1>
         </div>
-        <SmartCategorizationTool />
       </div>
     </header>
   );
