@@ -107,6 +107,12 @@ export function LabCard({ lab }: LabCardProps) {
     }
   };
 
+  const handleMainCertificateClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    window.open(mainCertification.certificateUrl, '_blank');
+  };
+
   return (
     <Card onClick={handleCardClick} className="flex h-full flex-col overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
       <CardHeader className="flex flex-row items-start gap-4 bg-muted/30 p-4">
@@ -138,6 +144,15 @@ export function LabCard({ lab }: LabCardProps) {
                 <ValidityIcon className="h-4 w-4" />
                 <span>{validity.status}</span>
             </div>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={handleMainCertificateClick}
+              className="h-8 text-muted-foreground"
+              aria-label={`Ver certificado para ${mainCertification.name}`}
+            >
+              <ExternalLink className="h-4 w-4" />
+            </Button>
         </div>
       </CardContent>
       <CardFooter className="flex-col items-start p-0 pb-4">
