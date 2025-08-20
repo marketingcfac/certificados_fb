@@ -132,7 +132,7 @@ export function LabCard({ lab }: LabCardProps) {
             </div>
         </div>
       </CardContent>
-      <CardFooter className="flex-col items-start p-0">
+      <CardFooter className="flex-col items-start p-0 pb-2">
         {otherCertifications.length > 0 ? (
           <Accordion type="single" collapsible className="w-full">
             <AccordionItem value="item-1" className="border-b-0">
