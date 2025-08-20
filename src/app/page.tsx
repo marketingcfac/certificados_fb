@@ -13,6 +13,7 @@ import {AppHeader} from '@/components/header';
 import {LABS_DATA, LAB_CATEGORIES} from '@/lib/data';
 import type {Lab} from '@/lib/types';
 import {Search} from 'lucide-react';
+import Link from 'next/link';
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -39,7 +40,7 @@ export default function Home() {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
               <Input
                 type="search"
-                placeholder="Search laboratories..."
+                placeholder="Buscar laboratórios..."
                 className="w-full rounded-full pl-10"
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
@@ -51,10 +52,10 @@ export default function Home() {
                 onValueChange={setSelectedCategory}
               >
                 <SelectTrigger className="w-full rounded-full md:w-[200px]">
-                  <SelectValue placeholder="Filter by category" />
+                  <SelectValue placeholder="Filtrar por categoria" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Categories</SelectItem>
+                  <SelectItem value="all">Todas as Categorias</SelectItem>
                   {LAB_CATEGORIES.map(category => (
                     <SelectItem key={category} value={category}>
                       {category}
@@ -68,16 +69,18 @@ export default function Home() {
           {filteredLabs.length > 0 ? (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {filteredLabs.map(lab => (
-                <LabCard key={lab.id} lab={lab} />
+                <Link key={lab.id} href={`/lab/${lab.id}`} passHref>
+                  <LabCard lab={lab} />
+                </Link>
               ))}
             </div>
           ) : (
             <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 bg-muted/20 py-20 text-center">
               <h2 className="font-headline text-2xl font-semibold tracking-tight text-foreground">
-                No Laboratories Found
+                Nenhum Laboratório Encontrado
               </h2>
               <p className="mt-2 text-muted-foreground">
-                Try adjusting your search or filter criteria.
+                Tente ajustar seus critérios de busca ou filtro.
               </p>
             </div>
           )}

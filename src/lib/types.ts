@@ -1,9 +1,9 @@
 export type LabCategory =
-  | 'Environmental'
-  | 'Clinical'
-  | 'Pharmaceutical'
-  | 'Materials Testing'
-  | 'Food Safety';
+  | 'Ambiental'
+  | 'Clínico'
+  | 'Farmacêutico'
+  | 'Teste de Materiais'
+  | 'Segurança Alimentar';
 
 export type Lab = {
   id: number;
@@ -13,4 +13,6 @@ export type Lab = {
   certification: string;
   validUntil: string;
   category: LabCategory;
+  certificateUrl: string;
+  description: string;
 };
