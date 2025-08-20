@@ -118,7 +118,7 @@ export function LabCard({ lab }: LabCardProps) {
           </CardDescription>
         </div>
       </CardHeader>
-      <CardContent className="flex-1 p-4 pb-0">
+      <CardContent className="flex-1 p-4 pb-2">
         <div className="flex justify-between items-center mb-2">
             <Badge variant="secondary">{lab.category}</Badge>
             <div
@@ -131,7 +131,6 @@ export function LabCard({ lab }: LabCardProps) {
                 <span>{validity.status}</span>
             </div>
         </div>
-        <p className="text-sm text-muted-foreground line-clamp-2">{lab.description}</p>
       </CardContent>
       <CardFooter className="flex-col items-start p-0">
         {otherCertifications.length > 0 ? (
