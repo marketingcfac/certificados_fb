@@ -1,13 +1,70 @@
 'use client';
-import {useParams} from 'next/navigation';
+import { useParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import {AppHeader} from '@/components/header';
-import {LABS_DATA} from '@/lib/data';
-import {Button} from '@/components/ui/button';
-import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card';
-import {Badge} from '@/components/ui/badge';
-import {ChevronLeft, ExternalLink} from 'lucide-react';
+import { AppHeader } from '@/components/header';
+import { LABS_DATA } from '@/lib/data';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { ChevronLeft, ExternalLink, BadgeCheck, CalendarClock, ShieldAlert } from 'lucide-react';
+import type { Certification } from '@/lib/types';
+import { cn } from '@/lib/utils';
+import { differenceInDays, isBefore, parseISO } from 'date-fns';
+
+const getValidity = (dateStr: string) => {
+  const validUntil = parseISO(dateStr);
+  const today = new Date();
+  const daysUntilExpiry = differenceInDays(validUntil, today);
+
+  if (isBefore(validUntil, today)) {
+    return {
+      status: 'Expirado',
+      className: 'bg-red-100 text-red-800 border-red-200 dark:bg-red-900/30 dark:text-red-300 dark:border-red-500/30',
+      icon: ShieldAlert,
+    };
+  }
+  if (daysUntilExpiry <= 90) {
+    return {
+      status: `Expira em ${daysUntilExpiry} dias`,
+      className: 'bg-yellow-100 text-yellow-800 border-yellow-200 dark:bg-yellow-900/30 dark:text-yellow-300 dark:border-yellow-500/30',
+      icon: CalendarClock,
+    };
+  }
+  return {
+    status: 'Válido',
+    className: 'bg-green-100 text-green-800 border-green-200 dark:bg-green-900/30 dark:text-green-300 dark:border-green-500/30',
+    icon: BadgeCheck,
+  };
+};
+
+const CertificationCard = ({ certification }: { certification: Certification }) => {
+    const validity = getValidity(certification.validUntil);
+    const ValidityIcon = validity.icon;
+  
+    return (
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between rounded-lg border p-4 transition-colors hover:bg-muted/50">
+        <div className="mb-4 sm:mb-0">
+          <p className="font-semibold text-foreground">{certification.name}</p>
+          <div
+            className={cn(
+              'mt-2 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium',
+              validity.className
+            )}
+          >
+            <ValidityIcon className="h-4 w-4" />
+            <span>{validity.status}</span>
+          </div>
+        </div>
+        <Button asChild size="sm">
+          <a href={certification.certificateUrl} target="_blank" rel="noopener noreferrer">
+            Ver Certificado
+            <ExternalLink className="ml-2 h-4 w-4" />
+          </a>
+        </Button>
+      </div>
+    );
+  };
 
 export default function LabDetailsPage() {
   const params = useParams();
@@ -30,6 +87,8 @@ export default function LabDetailsPage() {
       </div>
     );
   }
+
+  const mainCertification = lab.certifications[0];
 
   return (
     <div className="flex min-h-screen w-full flex-col">
@@ -59,20 +118,19 @@ export default function LabDetailsPage() {
                   {lab.category}
                 </Badge>
                 <CardTitle className="font-headline text-3xl">{lab.name}</CardTitle>
-                <p className="text-muted-foreground">{lab.certification}</p>
               </div>
             </CardHeader>
             <CardContent className="mt-6">
               <div className="prose max-w-none text-foreground dark:prose-invert">
                 <p>{lab.description}</p>
               </div>
-              <div className="mt-8 text-center">
-                <Button asChild>
-                  <a href={lab.certificateUrl} target="_blank" rel="noopener noreferrer">
-                    Ver Certificado
-                    <ExternalLink className="ml-2 h-4 w-4" />
-                  </a>
-                </Button>
+              <div className="mt-8">
+                <h3 className="mb-4 text-xl font-semibold text-foreground">Certificações</h3>
+                <div className="space-y-4">
+                  {lab.certifications.map((cert, index) => (
+                    <CertificationCard key={index} certification={cert} />
+                  ))}
+                </div>
               </div>
             </CardContent>
           </Card>

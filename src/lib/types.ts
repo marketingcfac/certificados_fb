@@ -5,14 +5,18 @@ export type LabCategory =
   | 'Teste de Materiais'
   | 'Segurança Alimentar';
 
+export type Certification = {
+  name: string;
+  validUntil: string;
+  certificateUrl: string;
+};
+
 export type Lab = {
   id: number;
   name: string;
   logoUrl: string;
   dataAiHint: string;
-  certification: string;
-  validUntil: string;
   category: LabCategory;
-  certificateUrl: string;
   description: string;
+  certifications: Certification[];
 };

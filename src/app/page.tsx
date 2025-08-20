@@ -1,6 +1,6 @@
 'use client';
-import React, {useState, useMemo} from 'react';
-import {Input} from '@/components/ui/input';
+import React, { useState, useMemo } from 'react';
+import { Input } from '@/components/ui/input';
 import {
   Select,
   SelectContent,
@@ -8,11 +8,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import {LabCard} from '@/components/lab-card';
-import {AppHeader} from '@/components/header';
-import {LABS_DATA, LAB_CATEGORIES} from '@/lib/data';
-import type {Lab} from '@/lib/types';
-import {Search} from 'lucide-react';
+import { LabCard } from '@/components/lab-card';
+import { AppHeader } from '@/components/header';
+import { LABS_DATA, LAB_CATEGORIES } from '@/lib/data';
+import type { Lab } from '@/lib/types';
+import { Search } from 'lucide-react';
 import Link from 'next/link';
 
 export default function Home() {
@@ -69,8 +69,10 @@ export default function Home() {
           {filteredLabs.length > 0 ? (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {filteredLabs.map(lab => (
-                <Link key={lab.id} href={`/lab/${lab.id}`} passHref>
-                  <LabCard lab={lab} />
+                <Link key={lab.id} href={`/lab/${lab.id}`} passHref legacyBehavior>
+                  <a className='h-full'>
+                    <LabCard lab={lab} />
+                  </a>
                 </Link>
               ))}
             </div>

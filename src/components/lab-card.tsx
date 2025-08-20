@@ -9,13 +9,19 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import {Badge} from '@/components/ui/badge';
-import {Button} from '@/components/ui/button';
-import {Avatar, AvatarFallback, AvatarImage} from '@/components/ui/avatar';
-import type {Lab} from '@/lib/types';
-import {BadgeCheck, CalendarClock, ShieldAlert, ExternalLink} from 'lucide-react';
-import {cn} from '@/lib/utils';
-import {differenceInDays, isBefore, parseISO} from 'date-fns';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import type { Lab, Certification } from '@/lib/types';
+import { BadgeCheck, CalendarClock, ShieldAlert, ExternalLink, PlusCircle } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { differenceInDays, isBefore, parseISO } from 'date-fns';
 
 type LabCardProps = {
   lab: Lab;
@@ -47,18 +53,59 @@ const getValidity = (dateStr: string) => {
   };
 };
 
-export function LabCard({lab}: LabCardProps) {
-  const validity = getValidity(lab.validUntil);
+const CertificationRow = ({ certification }: { certification: Certification }) => {
+  const validity = getValidity(certification.validUntil);
   const ValidityIcon = validity.icon;
 
   const handleCertificateClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    window.open(lab.certificateUrl, '_blank');
+    window.open(certification.certificateUrl, '_blank');
   };
 
   return (
-    <Card className="flex h-full flex-col overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+    <div className="flex items-center justify-between py-2">
+      <div>
+        <p className="font-medium">{certification.name}</p>
+        <div
+          className={cn(
+            'mt-1 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium',
+            validity.className
+          )}
+        >
+          <ValidityIcon className="h-4 w-4" />
+          <span>{validity.status}</span>
+        </div>
+      </div>
+      <Button
+        size="sm"
+        variant="ghost"
+        onClick={handleCertificateClick}
+        className="h-8"
+        aria-label={`Ver certificado para ${certification.name}`}
+      >
+        <ExternalLink className="h-4 w-4" />
+      </Button>
+    </div>
+  );
+};
+
+
+export function LabCard({ lab }: LabCardProps) {
+  const mainCertification = lab.certifications[0];
+  const otherCertifications = lab.certifications.slice(1);
+  const validity = getValidity(mainCertification.validUntil);
+  const ValidityIcon = validity.icon;
+
+  const handleCardClick = (e: React.MouseEvent) => {
+    // Avoid navigating when clicking on interactive elements
+    if ((e.target as HTMLElement).closest('a, button, [data-radix-collection-item]')) {
+      e.preventDefault();
+    }
+  };
+
+  return (
+    <Card onClick={handleCardClick} className="flex h-full flex-col overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
       <CardHeader className="flex flex-row items-start gap-4 bg-muted/30 p-4">
         <Avatar className="h-16 w-16 border-2 border-white shadow-md">
           <AvatarImage src={lab.logoUrl} alt={`Logo ${lab.name}`} />
@@ -67,32 +114,47 @@ export function LabCard({lab}: LabCardProps) {
         <div className="flex-1">
           <CardTitle className="font-headline text-lg">{lab.name}</CardTitle>
           <CardDescription className="text-sm">
-            {lab.certification}
+            {mainCertification.name}
           </CardDescription>
         </div>
       </CardHeader>
-      <CardContent className="flex-1 p-4">
-        <Badge variant="secondary">{lab.category}</Badge>
-      </CardContent>
-      <CardFooter className="flex items-center justify-between bg-muted/30 p-4">
-        <div
-          className={cn(
-            'inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium',
-            validity.className
-          )}
-        >
-          <ValidityIcon className="h-4 w-4" />
-          <span>{validity.status}</span>
+      <CardContent className="flex-1 p-4 pb-0">
+        <div className="flex justify-between items-center mb-2">
+            <Badge variant="secondary">{lab.category}</Badge>
+            <div
+                className={cn(
+                    'inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium',
+                    validity.className
+                )}
+                >
+                <ValidityIcon className="h-4 w-4" />
+                <span>{validity.status}</span>
+            </div>
         </div>
-        <Button
-          size="sm"
-          variant="ghost"
-          onClick={handleCertificateClick}
-          className="h-8"
-        >
-          Ver Certificado
-          <ExternalLink className="ml-2 h-4 w-4" />
-        </Button>
+        <p className="text-sm text-muted-foreground line-clamp-2">{lab.description}</p>
+      </CardContent>
+      <CardFooter className="flex-col items-start p-0">
+        {otherCertifications.length > 0 ? (
+          <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1" className="border-b-0">
+              <AccordionTrigger className="px-4 py-2 text-sm font-semibold text-primary hover:no-underline [&[data-state=open]>svg]:hidden">
+                <div className="flex items-center gap-2">
+                   <PlusCircle className="h-4 w-4" />
+                    + Ver todas as certificações ({otherCertifications.length})
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="bg-muted/50 px-4 pb-2">
+                <div className="divide-y divide-border">
+                  {otherCertifications.map((cert, index) => (
+                    <CertificationRow key={index} certification={cert} />
+                  ))}
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        ) : (
+          <div className="h-4"></div> 
+        )}
       </CardFooter>
     </Card>
   );
