@@ -53,7 +53,7 @@ const getValidity = (dateStr: string) => {
   };
 };
 
-const CertificationRow = ({ certification }: { certification: Certification }) => {
+const CertificationRow = ({ certification, category }: { certification: Certification, category: string }) => {
   const validity = getValidity(certification.validUntil);
   const ValidityIcon = validity.icon;
 
@@ -64,28 +64,31 @@ const CertificationRow = ({ certification }: { certification: Certification }) =
   };
 
   return (
-    <div className="flex items-center justify-between py-2">
-      <div>
-        <p className="font-medium">{certification.name}</p>
-        <div
-          className={cn(
-            'mt-1 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium',
-            validity.className
-          )}
-        >
-          <ValidityIcon className="h-4 w-4" />
-          <span>{validity.status}</span>
-        </div>
+    <div className="flex items-start justify-between py-3">
+      <div className="flex-1 pr-4">
+        <p className="font-medium text-sm leading-tight">{certification.name}</p>
+        <p className="text-sm text-muted-foreground mt-1">{category}</p>
       </div>
-      <Button
-        size="sm"
-        variant="ghost"
-        onClick={handleCertificateClick}
-        className="h-8"
-        aria-label={`Ver certificado para ${certification.name}`}
-      >
-        <ExternalLink className="h-4 w-4" />
-      </Button>
+      <div className="flex flex-col items-end gap-2">
+        <div
+            className={cn(
+                'inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium',
+                validity.className
+            )}
+            >
+            <ValidityIcon className="h-4 w-4" />
+            <span>{validity.status}</span>
+        </div>
+        <Button
+          size="sm"
+          variant="ghost"
+          onClick={handleCertificateClick}
+          className="h-8 text-muted-foreground"
+          aria-label={`Ver certificado para ${certification.name}`}
+        >
+          <ExternalLink className="h-4 w-4" />
+        </Button>
+      </div>
     </div>
   );
 };
@@ -122,9 +125,10 @@ export function LabCard({ lab }: LabCardProps) {
       <CardContent className="flex-1 p-4 pb-2">
         <div className="mb-4">
             <p className="text-sm font-semibold text-foreground">{mainCertification.name}</p>
+             <Badge variant="secondary" className="mt-2">{lab.category}</Badge>
         </div>
         <div className="flex justify-between items-center mb-2">
-            <Badge variant="secondary">{lab.category}</Badge>
+           
             <div
                 className={cn(
                     'inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium',
@@ -136,7 +140,7 @@ export function LabCard({ lab }: LabCardProps) {
             </div>
         </div>
       </CardContent>
-      <CardFooter className="flex-col items-start p-0 pb-2">
+      <CardFooter className="flex-col items-start p-0 pb-4">
         {otherCertifications.length > 0 ? (
           <Accordion type="single" collapsible className="w-full">
             <AccordionItem value="item-1" className="border-b-0">
@@ -149,7 +153,7 @@ export function LabCard({ lab }: LabCardProps) {
               <AccordionContent className="bg-muted/50 px-4 pb-2">
                 <div className="divide-y divide-border">
                   {otherCertifications.map((cert, index) => (
-                    <CertificationRow key={index} certification={cert} />
+                    <CertificationRow key={index} certification={cert} category={lab.category} />
                   ))}
                 </div>
               </AccordionContent>
