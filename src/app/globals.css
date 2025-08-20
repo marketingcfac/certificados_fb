@@ -2,37 +2,62 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Define a fonte padrão para o corpo do texto. */
 body {
   font-family: 'DM Sans', sans-serif;
 }
 
+/* 
+  DEFINIÇÕES DE TEMA (CSS VARIABLES)
+  Esta seção define as cores e outras propriedades de estilo para os temas claro (light) e escuro (dark).
+  ShadCN UI usa essas variáveis para estilizar seus componentes.
+  Para alterar o esquema de cores, modifique os valores HSL abaixo.
+  
+  HSL (Hue, Saturation, Lightness) - (Matiz, Saturação, Luminosidade)
+  - Hue: O ângulo da cor na roda de cores (0-360).
+  - Saturation: A intensidade da cor (0% a 100%).
+  - Lightness: O brilho da cor (0% é preto, 100% é branco).
+
+  Ferramenta útil para escolher cores HSL: https://hslpicker.com/
+*/
 @layer base {
+  /* Tema Claro (Padrão) */
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 210 40% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 210 40% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 247 62% 21%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 12 70% 57%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 247 62% 21%;
-    --chart-1: 12 76% 61%;
+    --background: 210 40% 98%;      /* Cor de fundo principal (muito claro, azul-acinzentado) */
+    --foreground: 222.2 84% 4.9%; /* Cor do texto principal (muito escuro, quase preto azulado) */
+    
+    --card: 210 40% 100%;           /* Cor de fundo dos cards (branco) */
+    --card-foreground: 222.2 84% 4.9%; /* Cor do texto nos cards */
+    
+    --popover: 210 40% 100%;        /* Cor de fundo de popovers (branco) */
+    --popover-foreground: 222.2 84% 4.9%; /* Cor do texto em popovers */
+    
+    --primary: 247 62% 21%;         /* Cor primária (botões, links, etc.) - um azul escuro e forte */
+    --primary-foreground: 210 40% 98%; /* Cor do texto sobre a cor primária (quase branco) */
+    
+    --secondary: 210 40% 96.1%;     /* Cor secundária (badges, etc.) - cinza claro */
+    --secondary-foreground: 222.2 47.4% 11.2%; /* Texto sobre a cor secundária */
+    
+    --muted: 210 40% 96.1%;         /* Cor para elementos "silenciados" (cinza claro) */
+    --muted-foreground: 215.4 16.3% 46.9%; /* Texto silenciado (cinza médio) */
+    
+    --accent: 12 70% 57%;            /* Cor de destaque (botão especial, etc.) - laranja/vermelho vibrante */
+    --accent-foreground: 210 40% 98%;  /* Texto sobre a cor de destaque (quase branco) */
+    
+    --destructive: 0 84.2% 60.2%;   /* Cor para ações destrutivas (vermelho) */
+    --destructive-foreground: 210 40% 98%; /* Texto sobre a cor destrutiva */
+    
+    --border: 214.3 31.8% 91.4%;    /* Cor das bordas (cinza muito claro) */
+    --input: 214.3 31.8% 91.4%;     /* Cor de fundo dos inputs */
+    --ring: 247 62% 21%;            /* Cor do anel de foco (mesma da primária) */
+    
+    --chart-1: 12 76% 61%;          /* Cores para gráficos */
     --chart-2: 173 58% 39%;
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
+    
+    --radius: 0.5rem;               /* Raio da borda para a maioria dos elementos */
     --sidebar-background: 210 40% 98%;
     --sidebar-foreground: 222.2 84% 4.9%;
     --sidebar-primary: 247 62% 21%;
@@ -43,6 +68,7 @@ body {
     --sidebar-ring: 247 62% 21%;
   }
 
+  /* Tema Escuro */
   .dark {
     --background: 222.2 84% 4.9%;
     --foreground: 210 40% 98%;
@@ -79,11 +105,14 @@ body {
   }
 }
 
+/* Estilos de Base */
 @layer base {
   * {
+    /* Aplica a cor de borda padrão a todos os elementos. */
     @apply border-border;
   }
   body {
+    /* Aplica as cores de fundo e de texto padrão ao body. */
     @apply bg-background text-foreground;
   }
 }

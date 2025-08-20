@@ -1,5 +1,11 @@
+// ARQUIVO CENTRAL DE DADOS
+// Este arquivo contém os dados estáticos da aplicação, como a lista de categorias e os laboratórios.
+// Para adicionar, remover ou modificar laboratórios, edite a constante `LABS_DATA` abaixo.
+
 import type { Lab, LabCategory } from './types';
 
+// Define as categorias de laboratório disponíveis para filtragem na página inicial.
+// Se uma nova categoria for adicionada aqui, ela aparecerá automaticamente no seletor de filtro.
 export const LAB_CATEGORIES: LabCategory[] = [
   'Ambiental',
   'Clínico',
@@ -8,6 +14,8 @@ export const LAB_CATEGORIES: LabCategory[] = [
   'Segurança Alimentar',
 ];
 
+// A lista principal de laboratórios. Cada objeto na lista representa um laboratório
+// e deve seguir a estrutura definida em `src/lib/types.ts`.
 export const LABS_DATA: Lab[] = [
   {
     id: 1,
@@ -18,6 +26,7 @@ export const LABS_DATA: Lab[] = [
     location: 'São Paulo, SP',
     description: 'Veridia Labs é pioneira em testes ambientais, oferecendo análises abrangentes de água e solo. Comprometidos com a sustentabilidade e precisão.',
     certifications: [
+      // A primeira certificação na lista é considerada a "principal" e será exibida em destaque no card.
       { name: 'ISO/IEC 17025:2017', validUntil: '2025-12-31', certificateUrl: 'https://example.com/certificate1-1.pdf' },
       { name: 'ISO 14001:2015', validUntil: '2026-05-20', certificateUrl: 'https://example.com/certificate1-2.pdf' },
     ]

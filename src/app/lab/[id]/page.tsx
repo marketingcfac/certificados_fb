@@ -1,4 +1,8 @@
 'use client';
+// PÁGINA DE DETALHES DO LABORATÓRIO
+// Esta página exibe informações detalhadas sobre um laboratório específico.
+// O ID do laboratório é pego da URL.
+
 import { useParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -13,6 +17,12 @@ import { cn } from '@/lib/utils';
 import { differenceInDays, isBefore, parseISO } from 'date-fns';
 import { CardDescription } from '@/components/ui/card';
 
+/**
+ * @function getValidity
+ * @description Calcula o status de validade de uma certificação. Lógica duplicada de `lab-card.tsx`
+ * para manter o componente independente. Em uma aplicação maior, essa lógica poderia
+ * ser movida para um arquivo de utilitários.
+ */
 const getValidity = (dateStr: string) => {
   const validUntil = parseISO(dateStr);
   const today = new Date();
@@ -39,6 +49,10 @@ const getValidity = (dateStr: string) => {
   };
 };
 
+/**
+ * @component CertificationCard
+ * @description Renderiza um card para uma única certificação na página de detalhes.
+ */
 const CertificationCard = ({ certification }: { certification: Certification }) => {
     const validity = getValidity(certification.validUntil);
     const ValidityIcon = validity.icon;
@@ -57,6 +71,7 @@ const CertificationCard = ({ certification }: { certification: Certification }) 
             <span>{validity.status}</span>
           </div>
         </div>
+        {/* O botão abre o link do certificado em uma nova aba. */}
         <Button asChild size="sm">
           <a href={certification.certificateUrl} target="_blank" rel="noopener noreferrer">
             Ver Certificado
@@ -68,10 +83,14 @@ const CertificationCard = ({ certification }: { certification: Certification }) 
   };
 
 export default function LabDetailsPage() {
+  // `useParams` hook do Next.js para obter os parâmetros da rota (neste caso, o ID).
   const params = useParams();
   const labId = params.id;
+  
+  // Encontra o laboratório correspondente no array de dados.
   const lab = LABS_DATA.find(l => l.id.toString() === labId);
 
+  // Se o laboratório não for encontrado, exibe uma mensagem de erro.
   if (!lab) {
     return (
       <div className="flex min-h-screen flex-col">
@@ -89,13 +108,12 @@ export default function LabDetailsPage() {
     );
   }
 
-  const mainCertification = lab.certifications[0];
-
   return (
     <div className="flex min-h-screen w-full flex-col">
       <AppHeader />
       <main className="flex-1 p-4 md:p-8">
         <div className="mx-auto w-full max-w-4xl">
+          {/* Botão para voltar à página inicial */}
           <div className="mb-8">
             <Button asChild variant="outline">
               <Link href="/">
@@ -104,7 +122,9 @@ export default function LabDetailsPage() {
               </Link>
             </Button>
           </div>
+
           <Card>
+            {/* Cabeçalho com Logo, Nome, Categoria e Localização */}
             <CardHeader className="flex flex-col items-center gap-6 text-center md:flex-row md:text-left">
               <Image
                 src={lab.logoUrl}
@@ -126,12 +146,15 @@ export default function LabDetailsPage() {
               </div>
             </CardHeader>
             <CardContent className="mt-6">
+              {/* Descrição do laboratório */}
               <div className="prose max-w-none text-foreground dark:prose-invert">
                 <p>{lab.description}</p>
               </div>
+              {/* Seção de Certificações */}
               <div className="mt-8">
                 <h3 className="mb-4 text-xl font-semibold text-foreground">Certificações</h3>
                 <div className="space-y-4">
+                  {/* Mapeia todas as certificações do laboratório para o componente CertificationCard */}
                   {lab.certifications.map((cert, index) => (
                     <CertificationCard key={index} certification={cert} />
                   ))}

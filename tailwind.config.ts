@@ -1,8 +1,12 @@
 import type {Config} from 'tailwindcss';
 
+// CONFIGURAÇÃO DO TAILWIND CSS
+// Este arquivo configura o Tailwind CSS, definindo temas, fontes, cores e plugins.
+
 export default {
-  darkMode: ['class'],
+  darkMode: ['class'], // Habilita o modo escuro baseado em uma classe no elemento <html>.
   content: [
+    // Arquivos que o Tailwind deve escanear para encontrar classes de utilitário.
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
@@ -16,12 +20,16 @@ export default {
       },
     },
     extend: {
+      // Estende o tema padrão do Tailwind.
       fontFamily: {
+        // Define fontes personalizadas que podem ser usadas com classes como `font-body` ou `font-headline`.
         body: ['DM Sans', 'sans-serif'],
         headline: ['Montserrat', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
+        // Mapeia as variáveis CSS (definidas em globals.css) para classes do Tailwind.
+        // Isso permite usar classes como `bg-background`, `text-primary`, etc.
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
@@ -45,6 +53,7 @@ export default {
           foreground: 'hsl(var(--muted-foreground))',
         },
         accent: {
+          // A cor 'accent' é usada para o botão "special" no cabeçalho.
           DEFAULT: 'hsl(var(--accent))',
           foreground: 'hsl(var(--accent-foreground))',
         },
@@ -74,11 +83,13 @@ export default {
         },
       },
       borderRadius: {
+        // Define raios de borda personalizados baseados na variável `--radius`.
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
       },
       keyframes: {
+        // Define animações personalizadas, como a de abrir/fechar o accordion.
         'accordion-down': {
           from: {
             height: '0',
@@ -91,16 +102,17 @@ export default {
           from: {
             height: 'var(--radix-accordion-content-height)',
           },
-          to: {
+to: {
             height: '0',
           },
         },
       },
       animation: {
+        // Mapeia os keyframes para classes de animação.
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [require('tailwindcss-animate')], // Adiciona o plugin para animações.
 } satisfies Config;
