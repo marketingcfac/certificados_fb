@@ -7,10 +7,11 @@ import { LABS_DATA } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { ChevronLeft, ExternalLink, BadgeCheck, CalendarClock, ShieldAlert } from 'lucide-react';
+import { ChevronLeft, ExternalLink, BadgeCheck, CalendarClock, ShieldAlert, MapPin } from 'lucide-react';
 import type { Certification } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { differenceInDays, isBefore, parseISO } from 'date-fns';
+import { CardDescription } from '@/components/ui/card';
 
 const getValidity = (dateStr: string) => {
   const validUntil = parseISO(dateStr);
@@ -118,6 +119,10 @@ export default function LabDetailsPage() {
                   {lab.category}
                 </Badge>
                 <CardTitle className="font-headline text-3xl">{lab.name}</CardTitle>
+                <CardDescription className="mt-2 flex items-center justify-center gap-2 text-base md:justify-start">
+                  <MapPin className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-muted-foreground">{lab.location}</span>
+                </CardDescription>
               </div>
             </CardHeader>
             <CardContent className="mt-6">

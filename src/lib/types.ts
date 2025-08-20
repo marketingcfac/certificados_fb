@@ -17,6 +17,7 @@ export type Lab = {
   logoUrl: string;
   dataAiHint: string;
   category: LabCategory;
+  location: string;
   description: string;
   certifications: Certification[];
 };

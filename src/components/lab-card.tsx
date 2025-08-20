@@ -19,7 +19,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import type { Lab, Certification } from '@/lib/types';
-import { BadgeCheck, CalendarClock, ShieldAlert, ExternalLink, PlusCircle } from 'lucide-react';
+import { BadgeCheck, CalendarClock, ShieldAlert, ExternalLink, PlusCircle, MapPin } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { differenceInDays, isBefore, parseISO } from 'date-fns';
 
@@ -113,12 +113,16 @@ export function LabCard({ lab }: LabCardProps) {
         </Avatar>
         <div className="flex-1">
           <CardTitle className="font-headline text-lg">{lab.name}</CardTitle>
-          <CardDescription className="text-sm">
-            {mainCertification.name}
+          <CardDescription className="flex items-center gap-1 text-sm text-muted-foreground">
+            <MapPin className="h-3 w-3" />
+            {lab.location}
           </CardDescription>
         </div>
       </CardHeader>
       <CardContent className="flex-1 p-4 pb-2">
+        <div className="mb-4">
+            <p className="text-sm font-semibold text-foreground">{mainCertification.name}</p>
+        </div>
         <div className="flex justify-between items-center mb-2">
             <Badge variant="secondary">{lab.category}</Badge>
             <div
